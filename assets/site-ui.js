@@ -304,6 +304,7 @@
 							while (link.firstChild) {
 								text.append(link.firstChild);
 							}
+							link.title ||= text.textContent.trim();
 							link.append(text);
 
 							const node = document.createElement("span");
