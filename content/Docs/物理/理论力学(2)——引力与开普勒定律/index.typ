@@ -1,5 +1,6 @@
 #import "../../../index.typ": template, tufted
 #show: template.with(
+  tags: ("力学", "理论力学"),
   title: "理论力学(2)——引力与开普勒定律",
   description: "理论力学(2)——引力与开普勒定律。转载自 SYSUCoursesNotes，保留原文内容与推导。",
 )

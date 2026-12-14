@@ -2,6 +2,7 @@
 #set math.mat(delim: "[", row-gap: 4pt, column-gap: 8pt)
 #import "../../index.typ": template, tufted
 #show: template.with(
+    tags: ("量子计算", "量子算法"),
     title: "量子计算（五）——Deutsch-Jozsa算法与Simon算法",
     description: "量子计算的两个重要算法：Deutsch-Jozsa算法和Simon算法。前者是Deutsch算法的推广，后者则是一个与函数有关的承诺问题。",
 )

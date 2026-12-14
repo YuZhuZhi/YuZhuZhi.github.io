@@ -2,6 +2,7 @@
 #import "@preview/physica:0.9.8": *
 #set math.mat(delim: "[", row-gap: 4pt, column-gap: 8pt)
 #show: template.with(
+    tags: ("量子计算", "量子计算基础"),
     title: "量子计算(二)——量子态与量子门",
     description: "量子态与量子门是量子计算的核心概念，理解它们的性质和相互关系对于深入学习量子算法至关重要。本文将系统地介绍量子态的分类、局部测量的影响以及常见的量子门及其构造方法。",
 )

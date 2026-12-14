@@ -65,11 +65,8 @@
 #let template-math(content) = {
   set math.equation(numbering: "(1)")
 
-  let html-math(it) = if sys.version < version(0, 15, 0) {
-    html.frame(it)
-  } else if contains-svg-only-element(it.body) {
-    // 重新构造一份去掉编号的公式再渲染：HTML 导出目前不输出公式编号，若沿用
-    // 带编号的公式，编号会被一并画进 SVG，与其余公式不一致。
+  let html-math(it) = if needs-svg-export(it) {
+    // The HTML wrapper supplies the number, so the SVG contains only the formula.
     html.frame(math.equation(it.body, block: it.block, numbering: none))
   } else {
     it
@@ -91,7 +88,14 @@
 
   show math.equation.where(block: true): it => {
     if target() == "html" {
-      html.figure(class: math-class("math-block", it), role: "math", html-math(it))
+      let numbered = it.numbering != none
+      let classes = if numbered { "math-block is-numbered" } else { "math-block" }
+      html.figure(class: math-class(classes, it), role: "math", {
+        html-math(it)
+        if numbered {
+          html.div(class: "math-number", counter(math.equation).display(it.numbering))
+        }
+      })
     } else {
       it
     }

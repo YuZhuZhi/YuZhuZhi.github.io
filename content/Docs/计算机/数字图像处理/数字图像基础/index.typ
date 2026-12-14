@@ -1,5 +1,6 @@
 #import "../../../../index.typ": template, tufted
 #show: template.with(
+  tags: ("数字图像处理",),
   title: "数字图像基础",
   description: "数字图像的矩阵表示、像素关系与基本数学运算",
 )

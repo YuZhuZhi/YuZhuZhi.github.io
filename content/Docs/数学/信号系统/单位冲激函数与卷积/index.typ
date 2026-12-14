@@ -7,6 +7,7 @@
 #let Od = $"Od"$
 #let leftrightarrow(body) = $limits(stretch(arrow.l.r)^#body)$
 #show: template.with(
+    tags: ("信号与系统",),
     title: "信号系统（二）——单位冲激函数与卷积",
     description: "",
 )

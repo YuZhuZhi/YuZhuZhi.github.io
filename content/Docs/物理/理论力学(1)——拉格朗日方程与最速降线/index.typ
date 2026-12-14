@@ -1,5 +1,6 @@
 #import "../../../index.typ": template, tufted
 #show: template.with(
+  tags: ("力学", "理论力学"),
   title: "理论力学(1)——拉格朗日方程与最速降线",
   description: "理论力学(1)——拉格朗日方程与最速降线。转载自 SYSUCoursesNotes，保留原文内容与推导。",
 )

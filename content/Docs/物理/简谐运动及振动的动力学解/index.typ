@@ -1,5 +1,6 @@
 #import "../../../index.typ": template, tufted
 #show: template.with(
+  tags: ("力学",),
   title: "简谐运动及振动的动力学解",
   description: "简谐运动及振动的动力学解。转载自 SYSUCoursesNotes，保留原文内容与推导。",
 )

@@ -1,5 +1,6 @@
 #import "../../../index.typ": template, tufted
 #show: template.with(
+  tags: ("电磁学",),
   title: "磁场中带电粒子运动轨迹的动力学解",
   description: "磁场中带电粒子运动轨迹的动力学解。转载自 SYSUCoursesNotes，保留原文内容与推导。",
 )

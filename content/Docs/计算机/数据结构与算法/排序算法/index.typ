@@ -1,5 +1,5 @@
 #import "../../../../index.typ": template, tufted
-#show: template.with(title: "排序算法", description: "从基本排序到现代混合排序的 Rust 实现与工程选择")
+#show: template.with(tags: ("数据结构与算法",), title: "排序算法", description: "从基本排序到现代混合排序的 Rust 实现与工程选择")
 
 = 排序算法
 

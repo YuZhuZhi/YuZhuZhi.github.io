@@ -1,5 +1,5 @@
 #import "../../../../index.typ": template, tufted
-#show: template.with(title:"高精度数与大数乘法",description:"任意精度整数的表示、加减与从朴素乘法到快速变换")
+#show: template.with(tags: ("数据结构与算法",), title:"高精度数与大数乘法",description:"任意精度整数的表示、加减与从朴素乘法到快速变换")
 = 高精度数与大数乘法
 
 #tufted.full-width[

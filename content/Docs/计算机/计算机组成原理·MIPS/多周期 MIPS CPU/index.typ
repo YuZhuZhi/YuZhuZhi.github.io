@@ -1,5 +1,6 @@
 #import "../../../../index.typ": template, tufted
 #show: template.with(
+  tags: ("计算机组成原理", "MIPS"),
   title: "多周期 MIPS CPU：阶段、控制字与可验证状态",
   description: "从单周期数据通路出发，以五阶段、32 位控制字和阶段控制器解释多周期 CPU，并分析原实验实现的边界。",
 )

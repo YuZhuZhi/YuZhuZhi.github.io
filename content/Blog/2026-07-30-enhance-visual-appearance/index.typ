@@ -2,6 +2,7 @@
 
 #show: template.with(
   title: "大幅提升网页视觉效果",
+  tags: ("建站记录", "Live2D"),
   description: "",
   date: datetime(year: 2026, month: 7, day: 30),
   lang: "cn",

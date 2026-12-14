@@ -67,7 +67,7 @@ After installation, open a terminal and run `typst --version`. If it displays th
 
 ### 2. Install Python
 
-> If your system already has Python >= 3.6 installed, you can skip this step.
+> If your system already has Python >= 3.10 installed, you can skip this step.
 
 This project uses a Python script `build.py` to automate the build process. Theoretically, you only need to have Python installed to run it, but to avoid various Python environment issues, it's recommended to use [**uv**](https://docs.astral.sh/uv/) to run the script. uv is an extremely fast Python package and project manager that simplifies Python installation, dependency management, and script execution.
 
@@ -142,39 +142,18 @@ If you don't have uv installed, you can run the script directly with Python:
 python build.py build
 ```
 
-This command will compile the `.typ` files in `content/` to HTML files and output them to the `_site/` directory. The `_site/` directory is what your website looks like locally. After modifying files, run this command again for **incremental compilation**.
+The build compiles HTML, Touying slides and PDFs, then syncs assets to `_site/`. Typst records dependencies for incremental builds. Use `uv run build.py build -f` for a full rebuild or `uv run build.py assets` to sync static files and article assets.
 
 ### 3. Local Preview
 
-> The HTTP server will occupy the current terminal window, so it's recommended to open a new terminal window in that path to run the preview command.
->
-> 💡 **Quick workflow tip**: You can run `uv run build.py preview` in one terminal and then run `uv run build.py build` in another terminal to compile your changes. The web page will automatically refresh, allowing for real-time preview without the need to repeatedly run the `preview` command to restart the server.
+Run `uv run build.py watch` to build and preview the site at [127.0.0.1:8000](http://127.0.0.1:8000/). Saving a source file triggers an incremental build. Use `uv run build.py preview` to serve existing output. Both commands bind to localhost and accept `-p PORT` and `--no-open`.
 
-You can run the following command to start a local preview server:
+### Writing with Tufted v1.5.0
 
-```bash
-uv run build.py preview
-
-# Or run directly with Python
-python build.py preview
-```
-
-<details>
-<summary>Preview Command Explanation</summary>
-
-`preview` will first try to run `uvx livereload _site`. This command uses uv to run a tool called livereload, which uses the `_site/` directory as the website root and starts an HTTP live server on local port 8000. If you don't have uv installed, it will fall back to using Python's built-in HTTP server: `python -m http.server 8000 --directory _site`.
-
-The preview server uses port `8000` by default, but you can specify a different port using the `-p/--port` parameter, for example:
-
-```bash
-uv run build.py preview -p 12345
-```
-
-</details>
-
-The browser should open automatically, or you can manually open a browser and visit `http://localhost:8000` to view the default web page. I've written more documentation and example content in the default web page (i.e., the content in `content/`), which you can explore and modify on your own.
-
-The local website content you see should be identical to the [Demo Website](https://little-yousa-mirage.github.io/).
+- Add `tags: ("Math", "Typst"),` to an article’s `template.with(...)`. The Blog index uses `tag-index: "/Blog/"` to generate a sidebar and tag archives alongside the manual chronological list.
+- Use `#text(font: "KaiTi", size: 1.2em, fill: rgb("#335577"))[Example]` for styled text. Dark mode lightens dark text colors. The `fonts` parameter maps font families to web font files or stylesheet URLs.
+- Equation numbers match references. Captions respect `numbering` and `supplement`. Use `#quote(attribution: [Author])[Text]` for a block quote with attribution.
+- The RSS icon links to the full-text feed. Use `header-icons` with `tufted.icon-link()` for custom SVG links and `favicon` to set the site’s ICO file.
 
 You can refer to the content and resources on the [Wiki page](https://github.com/Yousa-Mirage/Tufted-Blog-Template/wiki/Typst-%E5%BF%AB%E9%80%9F%E5%85%A5%E9%97%A8%E8%B5%84%E6%96%99) to learn about Typst.
 
@@ -189,7 +168,7 @@ After understanding the web page structure and how to write, you can replace the
 
 ### 5. Project Updates
 
-This template provides an `Update` GitHub Actions workflow for importing feature updates from the upstream template repository (which is this repository). For details, please refer to the [Wiki page](https://github.com/Yousa-Mirage/Tufted-Blog-Template/wiki/更新项目).
+This template provides an `Update` GitHub Actions workflow for importing feature updates from the upstream template repository (Yousa-Mirage/Tufted-Blog-Template). For details, please refer to the [Wiki page](https://github.com/Yousa-Mirage/Tufted-Blog-Template/wiki/更新项目).
 
 ## 📂 Project Structure
 
@@ -200,9 +179,8 @@ Tufted-Blog-Template/
 ├── assets/                # Static resources (CSS, JS, fonts, icons, etc.)
 │   ├── tufted.css             # Main stylesheet
 │   ├── custom.css             # Custom stylesheet (user-editable)
-│   ├── copy-code.js           # Code block copy functionality
-│   ├── line-numbers.js        # Code line number display
-│   └── format-headings.js     # Heading formatting
+│   ├── scripts/               # Bundled scripts for navigation, notes and copying
+│   └── icons/                 # Navigation icons
 ├── content/               # Website content source files (.typ)
 │   ├── index.typ              # Website homepage
 │   ├── Blog/                  # Blog pages

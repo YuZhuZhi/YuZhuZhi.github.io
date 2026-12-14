@@ -7,6 +7,7 @@
 #let Od = $"Od"$
 #let leftrightarrow(body) = $limits(stretch(math.arrow.l.r)^#body)$
 #show: template.with(
+    tags: ("信号与系统",),
     title: "信号系统（七）——积分变换与微分方程",
     description: "",
 )

@@ -1,5 +1,6 @@
 #import "../../../../index.typ": template, tufted
 #show: template.with(
+  tags: ("数据结构与算法",),
   title: "哈希表",
   description: "从哈希函数、冲突与扩容到 Rust HashMap 的工程实现",
 )

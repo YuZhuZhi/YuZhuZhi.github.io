@@ -2,6 +2,7 @@
 
 #show: template.with(
   title: "替换网站看板娘计划",
+  tags: ("建站记录", "Live2D"),
   description: "",
   date: datetime(year: 2026, month: 8, day: 1),
   lang: "cn",

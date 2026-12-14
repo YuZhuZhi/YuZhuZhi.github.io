@@ -3,6 +3,7 @@
 #import "../../index.typ": template, tufted
 
 #show: template.with(
+  tags: ("DarkForest", "游戏开发", "开发日志"),
   title: "开发日志（五）：关卡扩展、视觉统一与共享逻辑重构",
   description: "DarkForest 第五次迭代：扩展关卡类型，统一视觉风格，并重构共享逻辑。",
   date: datetime(year: 2026, month: 10, day: 16),

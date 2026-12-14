@@ -1,5 +1,6 @@
 #import "../../../../index.typ": template, tufted
 #show: template.with(
+  tags: ("数据结构与算法",),
   title: "顺序表与链表，栈与队列",
   description: "从 Rust 的所有权与内存布局出发，理解线性表、栈和队列",
 )

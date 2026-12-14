@@ -2,6 +2,7 @@
 #set math.mat(delim: "[", row-gap: 4pt, column-gap: 8pt)
 #import "../../../../index.typ": template, tufted, overline
 #show: template.with(
+    tags: ("离散数学",),
     title: "离散数学（三）——集合与计数",
     description: "",
 )

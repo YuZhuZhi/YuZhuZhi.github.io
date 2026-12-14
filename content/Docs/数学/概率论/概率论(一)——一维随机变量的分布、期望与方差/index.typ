@@ -2,6 +2,7 @@
 #set math.mat(delim: "[", row-gap: 4pt, column-gap: 8pt)
 #import "../../../../index.typ": template, tufted, overline
 #show: template.with(
+    tags: ("概率论",),
     title: "概率论（一）——一维随机变量的分布、期望与方差",
     description: "",
 )

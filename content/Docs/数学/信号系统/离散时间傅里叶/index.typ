@@ -31,6 +31,7 @@
 #let dY = $d Y$
 #let leftrightarrow(body) = $limits(stretch(arrow.l.r)^#body)$
 #show: template.with(
+    tags: ("信号与系统", "傅里叶变换"),
     title: "信号系统（四）——离散时间傅里叶",
     description: "",
 )

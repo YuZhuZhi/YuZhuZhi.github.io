@@ -1,5 +1,6 @@
 #import "../../../../index.typ": template, tufted
 #show: template.with(
+  tags: ("数字图像处理",),
   title: "空间滤波",
   description: "相关、卷积与低通、高通、带通滤波器",
 )

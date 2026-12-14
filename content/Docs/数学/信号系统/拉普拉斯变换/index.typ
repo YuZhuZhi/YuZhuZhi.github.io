@@ -10,6 +10,7 @@
 #let UL = $"UL"$
 #let leftrightarrow(body) = $limits(stretch(arrow.l.r)^#body)$
 #show: template.with(
+    tags: ("信号与系统",),
     title: "信号系统（五）——拉普拉斯变换",
     description: "",
 )

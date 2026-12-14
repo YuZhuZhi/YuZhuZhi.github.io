@@ -1,6 +1,7 @@
 #import "../index.typ": template, butterfly-template, tufted
 #show: butterfly-template.with(
   title: "札记",
+  tag-index: "/Notes/",
   description: "一些笔记",
 )
 

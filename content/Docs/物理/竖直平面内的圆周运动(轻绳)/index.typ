@@ -1,5 +1,6 @@
 #import "../../../index.typ": template, tufted
 #show: template.with(
+  tags: ("力学",),
   title: "竖直平面内的圆周运动(轻绳)",
   description: "竖直平面内的圆周运动(轻绳)。转载自 SYSUCoursesNotes，保留原文内容与推导。",
 )

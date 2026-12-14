@@ -17,6 +17,11 @@ html {
 	height: 100%;
 }
 
+.typst-font {
+  font-family: var(--typst-font), et-book, Palatino, "Palatino Linotype",
+    "Palatino LT STD", "Book Antiqua", Georgia, serif;
+}
+
 /* Sticky footer layout */
 body {
 	margin: 0 auto;
@@ -119,6 +124,23 @@ MATH NOTATION
 	overflow-y: hidden;
 }
 
+/* Numbered equations: keep the formula centered and the number at the right */
+.math-block.is-numbered {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  column-gap: 1em;
+}
+
+.math-block.is-numbered > :first-child {
+  grid-column: 2;
+}
+
+.math-number {
+  grid-column: 3;
+  justify-self: end;
+}
+
 figure > .math-block {
 	width: 100%;
 	margin: 0 auto;
@@ -183,31 +205,50 @@ figure > .math-block {
 	transform: translateY(-0.2em);
 }
 
+/* Numbered equations show the number on the right; show the hint on the left.
+   The block clips overflow, so the hint has to stay inside it. */
+.math-block.is-numbered.is-copyable::after {
+  right: auto;
+  left: 0.35em;
+}
+
 .math-inline.is-copyable:hover::after,
 .math-inline.is-copyable:focus-visible::after {
-	opacity: 1;
-	transform: translate(-50%, -0.15em);
+  opacity: 1;
+  transform: translate(-50%, -0.15em);
 }
 
 .math-block.is-copyable:hover::after,
 .math-block.is-copyable:focus-visible::after {
-	opacity: 1;
-	transform: translateY(0);
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.math-inline.is-copyable:lang(zh)::after,
+.math-block.is-copyable:lang(zh)::after {
+  content: "复制 MathML";
 }
 
 .math-inline.is-copyable.is-copied::after,
 .math-block.is-copyable.is-copied::after {
-	content: "Copied";
-	color: var(--theme-copy-btn-copied-text, #008000);
-	border-color: var(--theme-copy-btn-copied-border, #008000);
-	background: var(--theme-copy-btn-copied-bg, #e6fffa);
-	opacity: 1;
+  content: "Copied";
+  color: var(--theme-copy-btn-copied-text, #008000);
+  border-color: var(--theme-copy-btn-copied-border, #008000);
+  background: var(--theme-copy-btn-copied-bg, #e6fffa);
+  opacity: 1;
 }
 
-/* 按 SVG 导出的公式（见 tufted-lib/math.typ），复制得到的是 SVG 源码 */
-.math-inline.math-svg.is-copyable::after,
-.math-block.math-svg.is-copyable::after {
-	content: "Copy SVG";
+.math-inline.is-copyable.is-copied:lang(zh)::after,
+.math-block.is-copyable.is-copied:lang(zh)::after {
+  content: "已复制";
+}
+
+.math-svg.is-copyable:not(.is-copied)::after {
+  content: "Copy SVG";
+}
+
+.math-svg.is-copyable:not(.is-copied):lang(zh)::after {
+  content: "复制 SVG";
 }
 
 .math-inline > math,
@@ -424,6 +465,35 @@ pre:hover .copy-button {
 QUOTE BLOCKS
 *******************************************************************************/
 
+blockquote.quote-block {
+  box-sizing: border-box;
+  width: 55%;
+  margin: 1.5em 0;
+  padding: 0.1em 0 0.1em 1em;
+  border-inline-start: 0.25em solid var(--theme-table-border, #c8c8c8);
+  color: color-mix(in srgb, var(--theme-text) 78%, var(--theme-bg));
+  font-size: 1.4rem;
+  line-height: 2.2rem;
+  text-align: left;
+}
+
+blockquote.quote-block p {
+  width: 100%;
+  margin: 0.5em 0;
+  text-align: inherit;
+}
+
+.quote-block > .quote-attribution {
+  margin-top: 0.5em;
+  text-align: right;
+}
+
+.quote-block .quote-block,
+div[style*="border-inline-start"] .quote-block {
+  width: 100%;
+  margin: 0.5em 0;
+}
+
 /* Quote blocks with left border */
 div[style*="border-inline-start"] {
 	width: 55% !important;
@@ -447,6 +517,7 @@ div[style*="border-inline-start"] p {
 	width: 100%;
 }
 
+.quote-body > figure.math-block,
 div[style*="border-inline-start"] > figure.math-block {
 	width: 100%;
 	max-width: 100%;
@@ -627,6 +698,7 @@ RESPONSIVE LAYOUT
 	}
 
 	/* Full-width quote blocks on mobile */
+	blockquote.quote-block,
 	div[style*="border-inline-start"] {
 		width: 100% !important;
 	}
@@ -976,3 +1048,135 @@ TABLE OF CONTENTS
 	}
 }
 
+.article-tags {
+  font-size: 0.9em;
+  overflow-wrap: anywhere;
+}
+
+/*******************************************************************************
+TAG NAVIGATION
+*******************************************************************************/
+
+section:has(> .tag-sidebar) {
+  display: flow-root;
+}
+
+.tag-sidebar {
+  float: right;
+  width: 30%;
+  margin: 0.5rem 0 2rem 5%;
+  padding: 0.5rem 0 0.5rem 1.25rem;
+  border-left: 1px solid var(--theme-table-border);
+  box-sizing: border-box;
+  color: var(--theme-text);
+}
+
+.tag-sidebar .tag-sidebar-title {
+  width: 100%;
+  margin: 0 0 0.75rem;
+  font-size: 1rem;
+  font-weight: 600;
+  text-align: left;
+  letter-spacing: 0.06em;
+}
+
+.tag-sidebar ul {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  width: 100%;
+  padding: 0;
+  margin: 0;
+  list-style: none;
+  font-size: 1rem;
+  line-height: 1.5;
+}
+
+.tag-sidebar li {
+  max-width: 100%;
+  margin: 0;
+}
+
+.tag-sidebar .tag-link {
+  display: flex;
+  align-items: baseline;
+  border-radius: var(--radius-sm);
+  text-decoration: none;
+  box-shadow: none;
+  transition: background-color 120ms ease;
+  gap: 0.25em;
+  width: fit-content;
+  max-width: 100%;
+  padding: 0.15em 0;
+}
+
+.tag-link > span:first-child {
+  overflow-wrap: anywhere;
+  min-width: 0;
+}
+
+.tag-count {
+  opacity: 0.6;
+  font-size: 0.85em;
+  font-variant-numeric: tabular-nums;
+  flex-shrink: 0;
+}
+
+.tag-sidebar .tag-link:hover,
+.tag-sidebar .tag-link[aria-current="page"] {
+  background: var(--highlight-weak);
+}
+
+.tag-sidebar .tag-link[aria-current="page"] {
+  font-weight: 600;
+}
+
+.article-tags a.tag-link:focus-visible,
+.tag-sidebar .tag-link:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 2px;
+}
+
+.tag-back,
+.tag-summary {
+  font-size: 1.1rem;
+  color: var(--theme-icon);
+}
+
+.tag-back {
+  margin-top: 0;
+}
+
+@media (max-width: 760px) {
+  .tag-sidebar {
+    float: none;
+    width: 100%;
+    margin: 0 0 2rem;
+    padding: 0 0 1rem;
+    border-left: 0;
+    border-bottom: 1px solid var(--theme-table-border);
+  }
+
+  .tag-sidebar .tag-link {
+    min-height: 2.25rem;
+    align-items: center;
+    box-sizing: border-box;
+  }
+}
+
+/* Keep headings beside the tag sidebar within the text column. */
+.tag-sidebar ~ :is(h1, h2, h3, h4, h5, h6) {
+  width: 55%;
+  overflow-wrap: anywhere;
+}
+
+.tag-sidebar ~ .blog-entry .blog-entry-content {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 760px) {
+  .tag-sidebar ~ :is(h1, h2, h3, h4, h5, h6) {
+    width: 100%;
+  }
+}

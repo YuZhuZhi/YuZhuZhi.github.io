@@ -4,6 +4,7 @@
 #import "@preview/physica:0.9.8": *
 #set math.mat(delim: "[", row-gap: 4pt, column-gap: 8pt)
 #show: template.with(
+    tags: ("量子计算", "量子通信"),
     title: "量子计算（四）——超密编码与量子隐形传态",
     description: "量子计算的两个重要应用：超密编码和量子隐形传态。前者是以一个量子位传输两位经典比特；后者则是以两位经典比特传输一个量子位。",
 )

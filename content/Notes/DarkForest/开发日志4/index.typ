@@ -1,6 +1,7 @@
 #import "../../index.typ": template, tufted
 
 #show: template.with(
+  tags: ("DarkForest", "游戏开发", "开发日志"),
   title: "开发日志（四）：事件回放与批量统计",
   description: "DarkForest 第四次迭代：建立事件回放和批量统计，梳理战斗曲线及验证边界。",
   date: datetime(year: 2026, month: 10, day: 13),

@@ -1,5 +1,6 @@
 #import "../../../../index.typ": template, tufted
 #show: template.with(
+  tags: ("计算机组成原理", "MIPS"),
   title: "单周期 MIPS CPU：从指令编码到完整数据通路",
   description: "以 15 条精简 MIPS 指令为边界，重新组织单周期 CPU 的指令格式、控制、数据通路、Verilog 实现与验证。",
 )

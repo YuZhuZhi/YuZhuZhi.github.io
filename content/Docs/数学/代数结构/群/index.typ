@@ -2,6 +2,7 @@
 #set math.mat(delim: "[", row-gap: 4pt, column-gap: 8pt)
 #import "../../../../index.typ": template, tufted
 #show: template.with(
+    tags: ("代数结构",),
     title: "代数结构（一）——群",
     description: "群、子群、陪集、商群、同态与直积",
 )

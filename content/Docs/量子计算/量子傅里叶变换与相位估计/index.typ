@@ -3,6 +3,7 @@
 #set math.mat(delim: "[", row-gap: 4pt, column-gap: 8pt)
 #import "../../../index.typ": template, tufted, overline
 #show: template.with(
+    tags: ("量子计算", "量子算法"),
     title: "量子计算（六）——量子傅里叶变换与相位估计",
     description: "本文介绍了量子傅里叶变换的定义、构建方法以及相位反冲的原理，并通过对离散傅里叶变换的量子化，展示了量子傅里叶变换在量子计算中的重要作用。",
 )

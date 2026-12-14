@@ -1,5 +1,6 @@
 #import "../../../index.typ": template, tufted
 #show: template.with(
+  tags: ("电磁学",),
   title: "电磁感应中几种模型的定量分析",
   description: "电磁感应中几种模型的定量分析。转载自 SYSUCoursesNotes，保留原文内容与推导。",
 )

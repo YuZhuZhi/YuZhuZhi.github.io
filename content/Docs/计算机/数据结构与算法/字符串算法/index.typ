@@ -1,5 +1,5 @@
 #import "../../../../index.typ": template, tufted
-#show: template.with(title:"字符串算法",description:"从形式定义、单模式匹配到自动机、哈希与编辑距离")
+#show: template.with(tags: ("数据结构与算法",), title:"字符串算法",description:"从形式定义、单模式匹配到自动机、哈希与编辑距离")
 = 字符串算法
 
 #tufted.full-width[

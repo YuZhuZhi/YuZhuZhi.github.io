@@ -1,5 +1,6 @@
 #import "../../../index.typ": template, tufted
 #show: template.with(
+  tags: ("计算机图形学", "光线追踪"),
   title: "光线追踪（一）——射线与摄像机",
   description: "从颜色、向量与坐标系出发，建立射线、针孔摄像机和最小渲染循环。",
 )

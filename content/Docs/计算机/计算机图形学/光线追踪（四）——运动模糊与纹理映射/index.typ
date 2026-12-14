@@ -1,5 +1,6 @@
 #import "../../../index.typ": template, tufted
 #show: template.with(
+  tags: ("计算机图形学", "光线追踪"),
   title: "光线追踪（四）——运动模糊与纹理映射",
   description: "为射线加入时间维度，用快门区间模拟运动模糊；再从纹理抽象、三维棋盘到球面 UV 与图像纹理，建立表面颜色映射。",
 )

@@ -3,6 +3,7 @@
 #import "@preview/physica:0.9.8": *
 #set math.mat(delim: "[", row-gap: 4pt, column-gap: 8pt)
 #show: template.with(
+    tags: ("量子计算", "量子计算基础"),
     title: "量子计算（三）——布洛赫球",
     description: "布洛赫球是单量子态的几何表示，本文将介绍布洛赫球的定义、单量子门在布洛赫球上的作用，以及混合态与布洛赫球的关系。",
 )
