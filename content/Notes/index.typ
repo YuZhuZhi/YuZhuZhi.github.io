@@ -59,6 +59,12 @@
 = 2026
 
 #tufted.blog-entry(
+  date: datetime(year: 2026, month: 12, day: 28),
+  path: "RA-Pareto/",
+  title: [基于 Pantheon 的改进——RA-Pareto（PowerPoint）],
+)
+
+#tufted.blog-entry(
   date: datetime(year: 2026, month: 9, day: 18),
   path: "Systematic Algebraic Method to Identify Clifford Operations for Quantum Error-Correction Codes/",
   title: [组会报告——量子纠错 #footnote[_Liu S-C, Lin Y-X, Wang Y-X, Peng L-Y. Systematic Algebraic Method to Identify Clifford Operations for Quantum Error-Correction Codes. Chinese Physics Letters, 2026, 43(4): 040603. doi:10.1088/0256-307X/43/4/040603._]（PowerPoint）],
