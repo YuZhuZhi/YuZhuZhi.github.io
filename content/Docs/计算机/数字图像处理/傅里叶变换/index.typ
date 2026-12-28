@@ -1,5 +1,6 @@
 #import "../../../../index.typ": template, tufted
 #show: template.with(
+  tags: ("数字图像处理", "傅里叶变换"),
   title: "傅里叶变换",
   description: "从傅里叶级数、二维 DFT 到快速傅里叶变换",
 )

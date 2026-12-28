@@ -18,6 +18,8 @@ jobs:
     steps:
       - uses: actions/checkout@v6
       - uses: typst-community/setup-typst@v4
+        with:
+          typst-version: "~0.15.1"
       - uses: astral-sh/setup-uv@v7
 
       - name: Build website

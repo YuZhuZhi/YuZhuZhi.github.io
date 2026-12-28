@@ -1,5 +1,5 @@
 #import "../../../../index.typ": template, tufted
-#show: template.with(title:"图与并查集",description:"图的表示、遍历、最短路、最小生成树与并查集")
+#show: template.with(tags: ("数据结构与算法", "图论"), title:"图与并查集",description:"图的表示、遍历、最短路、最小生成树与并查集")
 = 图与并查集
 
 #tufted.full-width[

@@ -1,5 +1,6 @@
 #import "../../../../index.typ": template, tufted
 #show: template.with(
+  tags: ("数字图像处理",),
   title: "图像分割",
   description: "边缘、阈值、区域生长与分水岭分割",
 )

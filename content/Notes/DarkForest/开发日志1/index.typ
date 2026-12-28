@@ -1,6 +1,7 @@
 #import "../../index.typ": template, tufted
 
 #show: template.with(
+  tags: ("DarkForest", "游戏开发", "开发日志"),
   title: "开发日志（一）：从规则模型到可测试原型",
   description: "DarkForest 初版：建立角色、地图与战斗规则，并用测试和桌面原型验证回合流程。",
   date: datetime(year: 2026, month: 9, day: 30),

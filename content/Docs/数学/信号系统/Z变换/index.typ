@@ -11,6 +11,7 @@
 #let UZ = $"UZ"$
 #let UL = $"UL"$
 #show: template.with(
+    tags: ("信号与系统",),
     title: "信号系统（六）——Z变换",
     description: "",
 )

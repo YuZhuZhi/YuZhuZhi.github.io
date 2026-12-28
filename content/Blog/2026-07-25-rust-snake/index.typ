@@ -2,6 +2,7 @@
 
 #show: template.with(
   title: "使用 Rust 编写贪吃蛇游戏",
+  tags: ("Rust", "游戏开发"),
   description: "从 snake.rs 的基本模型，到 game.rs 的状态转移，再到 render.rs 的 Piston 绘制，记录一个 Rust 贪吃蛇的设计过程。",
   date: datetime(year: 2026, month: 7, day: 25),
   lang: "cn",

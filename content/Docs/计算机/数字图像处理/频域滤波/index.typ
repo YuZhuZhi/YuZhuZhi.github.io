@@ -1,5 +1,6 @@
 #import "../../../../index.typ": template, tufted
 #show: template.with(
+  tags: ("数字图像处理", "傅里叶变换"),
   title: "频域滤波",
   description: "频域滤波流程、低通、高通与选择性滤波器",
 )

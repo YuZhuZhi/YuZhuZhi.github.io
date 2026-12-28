@@ -6,6 +6,7 @@
 #let Od = $"Od"$
 #let leftrightarrow(body) = $limits(stretch(arrow.l.r)^#body)$
 #show: template.with(
+    tags: ("信号与系统",),
     title: "信号系统（八）——滤波，采样与调制",
     description: "",
 )

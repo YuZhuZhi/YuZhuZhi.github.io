@@ -21,6 +21,19 @@
 		return path;
 	}
 
+	// A heading becomes active once its top passes this share of the viewport.
+	const ACTIVE_LINE = 0.3;
+	// Footnote numbers and margin notes inside headings are not part of the title.
+	const NOTE_SELECTOR = ".marginnote, .sidenote-anchor, .footnote-ref, .marginnote-toggle";
+
+	function headingText(heading) {
+		const clone = heading.cloneNode(true);
+		for (const note of clone.querySelectorAll(NOTE_SELECTOR)) {
+			note.remove();
+		}
+		return clone.textContent.replace(/\s+/g, " ").trim();
+	}
+
 	function collectHeadings(section) {
 		return Array.from(section.querySelectorAll("h2, h3, h4")).filter(
 			(heading) => !heading.closest('[role="doc-bibliography"]'),
@@ -50,12 +63,12 @@
 		const nav = document.createElement("nav");
 		nav.className = "toc-sidebar";
 		nav.id = "toc-sidebar";
-		nav.setAttribute("aria-label", "文章目录");
+		nav.setAttribute("aria-label", getTocLabel());
 
 		const toggle = document.createElement("button");
 		toggle.className = "toc-toggle";
 		toggle.type = "button";
-		toggle.setAttribute("aria-label", "文章目录");
+		toggle.setAttribute("aria-label", getTocLabel());
 		toggle.setAttribute("aria-controls", nav.id);
 		const list = document.createElement("ol");
 		const usedIds = new Set();
@@ -71,7 +84,7 @@
 			item.classList.add(`toc-${heading.tagName.toLowerCase()}`);
 			item.classList.add(`toc-level-${level}`);
 			link.href = `#${id}`;
-			link.textContent = heading.textContent.trim();
+			link.textContent = headingText(heading);
 			indicator.className = "toc-toggle-line";
 			indicator.classList.toggle("is-indented", level === 2);
 			indicator.setAttribute("aria-hidden", "true");
@@ -84,6 +97,13 @@
 
 		nav.appendChild(list);
 		return { nav, toggle, entriesById };
+	}
+
+	function getTocLabel() {
+		const isChinese = document.documentElement.lang
+			?.toLowerCase()
+			.startsWith("zh");
+		return isChinese ? "文章目录" : "Table of Contents";
 	}
 
 	function bindToggle(toggle, nav) {
@@ -127,6 +147,7 @@
 		let activeEntry;
 
 		function setActive(id) {
+			if (activeEntry === entriesById.get(id)) return;
 			activeEntry?.link.classList.remove("is-active");
 			activeEntry?.link.removeAttribute("aria-current");
 			activeEntry?.indicator.classList.remove("is-active");
@@ -136,25 +157,36 @@
 			activeEntry.indicator.classList.add("is-active");
 		}
 
-		setActive(headings[0].id);
+		// The active section is the last heading above the activation line. This
+		// works in both scroll directions: when scrolling up past a heading, the
+		// previous section becomes active again.
+		function update() {
+			const line = window.innerHeight * ACTIVE_LINE;
+			let current = headings[0];
+			for (const heading of headings) {
+				if (heading.getBoundingClientRect().top > line) {
+					break;
+				}
+				current = heading;
+			}
+			setActive(current.id);
+		}
 
-		const observer = new IntersectionObserver(
-			(entries) => {
-				entries.forEach((entry) => {
-					if (entry.isIntersecting) {
-						setActive(entry.target.id);
-					}
-				});
-			},
-			{
-				rootMargin: "0px 0px -70% 0px",
-				threshold: 0,
-			},
-		);
+		// Recompute at most once per frame while scrolling or resizing.
+		let frame = 0;
+		function scheduleUpdate() {
+			if (frame) {
+				return;
+			}
+			frame = requestAnimationFrame(() => {
+				frame = 0;
+				update();
+			});
+		}
 
-		headings.forEach((heading) => {
-			observer.observe(heading);
-		});
+		update();
+		window.addEventListener("scroll", scheduleUpdate, { passive: true });
+		window.addEventListener("resize", scheduleUpdate);
 	}
 
 	function init() {

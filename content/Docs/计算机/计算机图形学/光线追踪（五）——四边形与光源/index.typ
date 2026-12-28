@@ -1,5 +1,6 @@
 #import "../../../index.typ": template, tufted
 #show: template.with(
+  tags: ("计算机图形学", "光线追踪"),
   title: "光线追踪（五）——四边形与光源",
   description: "实现平行四边形的射线求交与表面坐标，并以自发光材质和面积光源生成直接照明、阴影与 Cornell Box。",
 )

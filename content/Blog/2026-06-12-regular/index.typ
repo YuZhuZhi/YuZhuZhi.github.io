@@ -3,6 +3,7 @@
 // 如需生成 RSS feed，必须填写 title、description 和 date 元数据
 #show: template.with(
   title: "好痛苦",
+  tags: ("Typst", "Python"),
   description: "把Markdown格式的文章重写为Typst格式好痛苦",
   date: datetime(year: 2026, month: 6, day: 12),
   lang: "cn",

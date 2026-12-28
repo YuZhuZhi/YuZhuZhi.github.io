@@ -1,5 +1,6 @@
 #import "../../../../index.typ": template, tufted
 #show: template.with(
+  tags: ("数字图像处理",),
   title: "彩色图像",
   description: "彩色模型、颜色变换与假彩色处理",
 )

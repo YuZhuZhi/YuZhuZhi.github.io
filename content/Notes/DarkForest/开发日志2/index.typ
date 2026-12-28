@@ -1,6 +1,7 @@
 #import "../../index.typ": template, tufted
 
 #show: template.with(
+  tags: ("DarkForest", "游戏开发", "开发日志"),
   title: "开发日志（二）：把规则接入 Godot 对局",
   description: "DarkForest 第二次迭代：将领域规则接入 Godot，对齐地图、角色调度与玩家可见信息。",
   date: datetime(year: 2026, month: 10, day: 2),

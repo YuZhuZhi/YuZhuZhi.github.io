@@ -1,5 +1,6 @@
 #import "../../../../index.typ": template, tufted
 #show: template.with(
+  tags: ("数字图像处理",),
   title: "灰度变换",
   description: "点运算、比特平面与直方图增强",
 )

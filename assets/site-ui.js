@@ -22,7 +22,7 @@
 	}
 
 	function updateActiveNav() {
-		const links = Array.from(document.querySelectorAll(".site-nav a[href]"));
+		const links = Array.from(document.querySelectorAll(".site-nav > a[href]"));
 		if (links.length === 0) return;
 
 		const currentPath = normalizePath(window.location.pathname);
@@ -304,6 +304,7 @@
 							while (link.firstChild) {
 								text.append(link.firstChild);
 							}
+							link.title ||= text.textContent.trim();
 							link.append(text);
 
 							const node = document.createElement("span");

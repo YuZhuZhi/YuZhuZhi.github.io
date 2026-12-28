@@ -23,6 +23,16 @@
 - 🌙 支持浅色/深色模式自动选择和一键切换
 - 📄 丰富的示例和文档，无需任何前置知识，[简单学习 Typst](https://github.com/Yousa-Mirage/Tufted-Blog-Template/wiki/Typst-%E5%BF%AB%E9%80%9F%E5%85%A5%E9%97%A8%E8%B5%84%E6%96%99) 后即可开始编写
 
+## 本地预览与写作（Tufted v1.5.0）
+
+使用 Typst 0.15.x 和 Python 3.10 以上版本。在仓库根目录运行 `uv run build.py watch`，打开 [本地预览](http://127.0.0.1:8000/)。保存文章或资源后会自动增量构建。只想查看已有的 `_site/` 时可用 `uv run build.py preview`。两条命令都只监听本机，支持 `-p 端口号` 和 `--no-open`。
+
+- `uv run build.py build -f` 完整重建。去掉 `-f` 后按 Typst 记录的依赖增量编译，清理已删除页面和资源的产物。仅同步静态资源和文章配图可用 `uv run build.py assets`。
+- 随笔列表保留手工年月索引。要给文章加标签，在文章的 `template.with(...)` 中加入 `tags: ("数学", "Typst"),`。列表页已设置 `tag-index: "/Blog/"`，构建后会显示标签侧栏，并在 `/Blog/tags/` 下生成各标签的聚合页。
+- `#text(font: "KaiTi", size: 1.2em, fill: rgb("#335577"))[示例]` 可同时设置字体、字号和颜色。深色模式会提亮偏暗文字。可在模板参数 `fonts` 中将字体名映射到网页字体文件或样式表 URL，例如 `fonts: ("Example": "/assets/example.woff2"),`，对应字体文件需要自行放入 `assets/`。
+- 块级公式显示与引用一致的编号，`numbering: none` 可关闭编号。引用块支持 `#quote(attribution: [作者])[引文]`。图注遵循 `numbering` 和 `supplement` 设置。
+- 导航栏的 RSS 图标链接到 [全文订阅源](https://yuzhuzhi.cn/feed.xml)。可通过 `header-icons` 和 `tufted.icon-link()` 添加 SVG 图标链接，用 `favicon` 指定站内 ICO 文件。内置脚本位于 `assets/scripts/`，个人扩展仍由 `config.typ` 加载。
+
 ## 导出文章正文为 PDF
 
 使用 `export-pdf` 将 `content/` 下的单个 Typst 文件排版为 A4 PDF。PDF 使用白色纸面并保留网站浅色主题的文字与环境样式，只包含正文，不包含网站页眉、页脚或导航栏。
@@ -100,9 +110,8 @@ Tufted-Blog-Template/
 ├── assets/                # 静态资源 (CSS、JS、字体、图标等)
 │   ├── tufted.css             # 主样式表
 │   ├── custom.css             # 自定义样式表（用户可编辑）
-│   ├── copy-code.js           # 代码块复制功能
-│   ├── line-numbers.js        # 代码行号显示
-│   └── format-headings.js     # 标题格式化
+│   ├── scripts/               # 模板内置脚本（目录、边注、代码复制等）
+│   └── icons/                 # 导航图标
 ├── content/               # 网站内容源文件 (.typ)
 │   ├── index.typ               # 网站首页
 │   ├── Blog/                   # 博客页

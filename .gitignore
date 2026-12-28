@@ -13,7 +13,9 @@ build/
 uv.lock
 
 # IDE
-.vscode/
+.vscode/*
+!.vscode/settings.json
+.zed/settings.json
 *.swp
 *.swo
 
@@ -24,6 +26,7 @@ biome.json
 _site/
 pdf/
 target/
+tufted-lib/*.pdf
 
 # temp files
 *.tmp

@@ -1,6 +1,7 @@
 #set math.mat(delim: "[", row-gap: 4pt, column-gap: 8pt)
 #import "../../../../index.typ": template, tufted, overline
 #show: template.with(
+    tags: ("泛函分析",),
     title: "泛函分析（二）——拓扑空间",
     description: "",
 )

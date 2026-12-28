@@ -1,0 +1,5 @@
+{
+  "tinymist.exportTarget": "html",
+  "tinymist.exportPdf": "never",
+  "tinymist.fontPaths": ["${workspaceFolder}/assets", "${workspaceFolder}/fonts"]
+}

@@ -10,6 +10,7 @@ CSS CUSTOM PROPERTIES (Theme Variables)
 *******************************************************************************/
 
 :root {
+	--theme-text-color-min-lightness: 0;
 	/* Light mode colors (default) */
 	/* --theme-bg: #F5F5F5;
 	--theme-text: #111;
@@ -74,6 +75,7 @@ CSS CUSTOM PROPERTIES (Theme Variables)
 /* Dark mode variables */
 html[data-theme="dark"],
 html:not([data-theme]) {
+	--theme-text-color-min-lightness: 0.72;
 	/* --theme-bg: #151515;
 	--theme-text: #ddd;
 	--theme-heading: #eee;
@@ -138,6 +140,7 @@ html:not([data-theme]) {
 /* System preference: only apply dark variables when no explicit theme is set */
 @media (prefers-color-scheme: light) {
 	html:not([data-theme]) {
+		--theme-text-color-min-lightness: 0;
 		/* --theme-bg: #fffff8;
 		--theme-text: #111;
 		--theme-heading: #111;
@@ -403,4 +406,18 @@ THEME TOGGLE BUTTON (DeepWiki Style)
 /* 深色模式下太阳图标颜色 */
 .theme-toggle-btn.is-dark {
 	color: #d1d5db;
+}
+
+/* Text colors set in Typst, e.g. #text(fill: red)[...] */
+.typst-color {
+  color: var(--typst-color);
+}
+
+/* Keep hue and chroma, raise OKLCH lightness to the theme minimum */
+@supports (color: oklch(from red l c h)) {
+  .typst-color {
+    color: oklch(
+      from var(--typst-color) max(l, var(--theme-text-color-min-lightness)) c h
+    );
+  }
 }

@@ -4,6 +4,7 @@
 #import "@preview/fletcher:0.5.8": diagram, node, edge
 
 #show: template.with(
+  tags: ("DarkForest", "游戏开发", "开发日志"),
   title: "开发日志（三）：视觉分层、行为记录与独立模拟",
   description: "DarkForest 第三次迭代：拆分视觉层，记录角色观测，并以独立模拟检验规则。",
   date: datetime(year: 2026, month: 10, day: 10),

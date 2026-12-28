@@ -2,6 +2,7 @@
 #import "questions.typ": all-questions
 #import "../../index.typ": template, tufted
 #show: template.with(
+    tags: ("量子计算", "量子纠错", "组会报告"),
     title: "Systematic Algebraic Method to Identify Clifford Operations for Quantum Error-Correction Codes 讲稿",
     description: "",
 )

@@ -1,5 +1,5 @@
 #import "../../../../index.typ": template, tufted
-#show: template.with(title:"查找算法",description:"从线性扫描、二分边界到树与哈希索引")
+#show: template.with(tags: ("数据结构与算法",), title:"查找算法",description:"从线性扫描、二分边界到树与哈希索引")
 = 查找算法
 
 #tufted.full-width[

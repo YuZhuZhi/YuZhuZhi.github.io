@@ -1,5 +1,6 @@
 #import "../../../../index.typ": template, tufted
 #show: template.with(
+  tags: ("数字图像处理",),
   title: "图像复原",
   description: "噪声模型、退化估计与逆问题复原",
 )

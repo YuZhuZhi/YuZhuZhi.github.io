@@ -63,17 +63,18 @@
 	function updateToggleButton(theme) {
 		const button = document.getElementById("theme-toggle");
 		if (!button) return;
-
-		// In dark mode show the sun icon, and in light mode show the moon icon.
-		if (theme === "dark") {
-			button.classList.add("is-dark");
-			button.setAttribute("aria-label", "切换到浅色模式");
-			button.innerHTML = ICONS.sun;
-		} else {
-			button.classList.remove("is-dark");
-			button.setAttribute("aria-label", "切换到深色模式");
-			button.innerHTML = ICONS.moon;
-		}
+		button.classList.toggle("is-dark", theme === "dark");
+		button.innerHTML = theme === "dark" ? ICONS.sun : ICONS.moon;
+		const isChinese = document.documentElement.lang
+			?.toLowerCase()
+			.startsWith("zh");
+		const label = isChinese
+			? { dark: "切换到浅色模式", light: "切换到深色模式" }
+			: { dark: "Switch to light mode", light: "Switch to dark mode" };
+		button.setAttribute(
+			"aria-label",
+			theme === "dark" ? label.dark : label.light,
+		);
 	}
 
 	// Switch between light and dark mode for the current session.

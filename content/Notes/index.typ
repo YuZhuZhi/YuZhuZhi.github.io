@@ -1,6 +1,7 @@
 #import "../index.typ": template, butterfly-template, tufted
 #show: butterfly-template.with(
   title: "札记",
+  tag-index: "/Notes/",
   description: "一些笔记",
 )
 
@@ -56,6 +57,12 @@
 
 
 = 2026
+
+#tufted.blog-entry(
+  date: datetime(year: 2026, month: 12, day: 28),
+  path: "RA-Pareto/",
+  title: [基于 Pantheon 的改进——RA-Pareto（PowerPoint）],
+)
 
 #tufted.blog-entry(
   date: datetime(year: 2026, month: 9, day: 18),

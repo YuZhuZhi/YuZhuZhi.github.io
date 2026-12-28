@@ -1,5 +1,6 @@
 #import "../../../../index.typ": template, tufted
 #show: template.with(
+  tags: ("数据结构与算法",),
   title: "树与堆",
   description: "二叉树、堆与工程中的平衡搜索树",
 )

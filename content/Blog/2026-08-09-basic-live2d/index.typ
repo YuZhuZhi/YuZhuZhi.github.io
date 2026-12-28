@@ -2,6 +2,7 @@
 
 #show: template.with(
   title: "网站最值得的一次更新",
+  tags: ("建站记录", "Live2D"),
   description: "",
   date: datetime(year: 2026, month: 8, day: 9),
   lang: "cn",

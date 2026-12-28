@@ -1,5 +1,6 @@
 #import "../../../../index.typ": template, tufted
 #show: template.with(
+  tags: ("数字图像处理",),
   title: "特征提取与图像拼接",
   description: "从边界编码、局部特征到单应性估计与多图拼接",
 )

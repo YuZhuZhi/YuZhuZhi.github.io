@@ -1,5 +1,6 @@
 #import "../../../../index.typ": template, tufted
 #show: template.with(
+  tags: ("数字图像处理",),
   title: "形态学图像处理",
   description: "结构元素驱动的形状分析与二值、灰度形态学",
 )

@@ -1,6 +1,7 @@
 #import "../index.typ": template, butterfly-template, tufted
 #show: butterfly-template.with(
   title: "文章列表",
+  tag-index: "/Docs/",
   description: "一些科普文章、一些教程、一些笔记",
 )
 
@@ -16,11 +17,11 @@
   "div",
   attrs: (class: "docs-tabs"),
 )[
-  #html.elem("input", attrs: (class: "docs-tab-input", type: "radio", name: "docs-tab", id: "docs-tab-quantum", checked: "checked"), "")
-  #html.elem("input", attrs: (class: "docs-tab-input", type: "radio", name: "docs-tab", id: "docs-tab-math"), "")
-  #html.elem("input", attrs: (class: "docs-tab-input", type: "radio", name: "docs-tab", id: "docs-tab-physics"), "")
-  #html.elem("input", attrs: (class: "docs-tab-input", type: "radio", name: "docs-tab", id: "docs-tab-computer"), "")
-  #html.elem("input", attrs: (class: "docs-tab-input", type: "radio", name: "docs-tab", id: "docs-tab-essay"), "")
+  #html.elem("input", attrs: (class: "docs-tab-input", type: "radio", name: "docs-tab", id: "docs-tab-quantum", checked: "checked"))
+  #html.elem("input", attrs: (class: "docs-tab-input", type: "radio", name: "docs-tab", id: "docs-tab-math"))
+  #html.elem("input", attrs: (class: "docs-tab-input", type: "radio", name: "docs-tab", id: "docs-tab-physics"))
+  #html.elem("input", attrs: (class: "docs-tab-input", type: "radio", name: "docs-tab", id: "docs-tab-computer"))
+  #html.elem("input", attrs: (class: "docs-tab-input", type: "radio", name: "docs-tab", id: "docs-tab-essay"))
 
   #html.elem(
     "div",
@@ -108,6 +109,20 @@
 
   #html.elem("section", attrs: (class: "docs-tab-panel docs-tab-panel-physics"))[
     = 力学
+      + #link("物理/理论力学(1)——拉格朗日方程与最速降线/")[理论力学(1)——拉格朗日方程与最速降线]
+      + #link("物理/理论力学(2)——引力与开普勒定律/")[理论力学(2)——引力与开普勒定律]
+      + #link("物理/理论力学(3)——拉格朗日方程的推导与悬链线/")[理论力学(3)——拉格朗日方程的推导与悬链线]
+      + #link("物理/竖直平面内的圆周运动(轻绳)/")[竖直平面内的圆周运动（轻绳）]
+      + #link("物理/简谐运动及振动的动力学解/")[简谐运动及振动的动力学解]
+
+    #html.hr()
+
+    = 电磁学
+      + #link("物理/电场/")[电场]
+      + #link("物理/磁场/")[磁场]
+      + #link("物理/电磁场/")[电磁场]
+      + #link("物理/电磁感应中几种模型的定量分析/")[电磁感应中几种模型的定量分析]
+      + #link("物理/磁场中带电粒子运动轨迹的动力学解/")[磁场中带电粒子运动轨迹的动力学解]
   ]
 
   #html.elem("section", attrs: (class: "docs-tab-panel docs-tab-panel-computer"))[

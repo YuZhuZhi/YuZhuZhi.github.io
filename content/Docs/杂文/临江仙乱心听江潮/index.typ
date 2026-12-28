@@ -1,5 +1,6 @@
 #import "../../../index.typ": template, tufted
 #show: template.with(
+    tags: ("诗词",),
     title: "临江仙 · 乱心听江潮",
     description: "",
 )

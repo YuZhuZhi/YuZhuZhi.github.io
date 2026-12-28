@@ -1,5 +1,6 @@
 #import "../../../index.typ": template, tufted
 #show: template.with(
+  tags: ("计算机图形学", "光线追踪"),
   title: "光线追踪（二）——球体、材质与景深",
   description: "从射线—球体求交开始，实现表面法向量、漫反射、金属、电介质和薄透镜景深。",
 )

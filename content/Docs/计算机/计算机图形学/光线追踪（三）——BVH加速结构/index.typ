@@ -1,5 +1,6 @@
 #import "../../../index.typ": template, tufted
 #show: template.with(
+  tags: ("计算机图形学", "光线追踪"),
   title: "光线追踪（三）——BVH加速结构",
   description: "推导 AABB 的 slab 求交算法，构建并遍历二叉 BVH，并讨论划分策略、复杂度与工程细节。",
 )

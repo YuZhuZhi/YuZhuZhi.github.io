@@ -1,6 +1,7 @@
 #import "../../index.typ": template, tufted
 
 #show: template.with(
+  tags: ("DarkForest", "概率论", "随机游走"),
   title: "DarkForest 简化对局的经典随机游走模型",
   description: "以七角色网格游走近似简化对局，分析边界转移、首达、遭遇及结束时间。",
   date: datetime(year: 2026, month: 10, day: 5),

@@ -3,6 +3,7 @@
 #import fletcher.shapes: diamond
 
 #show: template.with(
+  tags: ("DarkForest", "游戏开发", "数据库"),
   title: "DarkForest 的世界历史的数据库设计",
   description: "通过关系数据库的实体、联系和范式理论，重新分析 DarkForest 的世界历史设计。",
   date: datetime(year: 2026, month: 11, day: 3),

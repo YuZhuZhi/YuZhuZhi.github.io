@@ -3,6 +3,7 @@
 // 如需生成 RSS feed，必须填写 title、description 和 date 元数据
 #show: template.with(
   title: "开始整理这个网站",
+  tags: ("建站记录", "Typst"),
   description: "没什么好描述的",
   date: datetime(year: 2026, month: 6, day: 10),
   lang: "cn",
